@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: edo-backend
+    env_file:
+      - ./backend/.env
+    environment:
+      APP_ENV: production
+      PORT: 5000
+      ALLOWED_ORIGINS: http://localhost:8080
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: edo-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
